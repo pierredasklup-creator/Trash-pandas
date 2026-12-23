@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trash Pandas</title>
+<meta name="claude:search" content="TRASH PANDAS is a meme website where every private Zcash transaction becomes a cartoon raccoon diving into a giant dumpster and popping out of other trash cans wearing a new mask. It has a live animated night alley in the rain, a scroll-driven cartoon, a shell game you can never win called Find the Panda, a raccoon character generator with collectible Panda Cards, a gallery, and a playful explainer of Zcash privacy. Neon-noir Saturday-morning cartoon look, like a meme coin landing page.">
+<meta name="description" content="Every private Zcash transaction is a raccoon diving into a dumpster and coming out somewhere else with a new mask. Nobody can tell which raccoon is which.">
+<meta name="theme-color" content="#120f24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-70 -90 140 140'%3E%3Cpath d='M-60 -6 C-64 -50 -30 -66 0 -66 C30 -66 64 -50 60 -6 L76 8 L58 12 C52 34 26 44 0 44 C-26 44 -52 34 -58 12 L-76 8 Z' fill='%238a8fa3' stroke='%2317131f' stroke-width='6'/%3E%3Cpath d='M-60 -6 C-52 -30 -18 -26 0 -12 C18 -26 52 -30 60 -6 C52 14 22 12 0 4 C-22 12 -52 14 -60 -6Z' fill='%2317131f'/%3E%3Ccircle cx='-22' cy='-8' r='9' fill='%23fff'/%3E%3Ccircle cx='22' cy='-8' r='9' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#game">Skip to the game</a>
+
+<nav id="top">
+  <div class="nav-in">
+    <a class="logo" href="#alley" aria-label="Trash Pandas, back to the alley">
+      <svg viewBox="-80 -96 160 150" aria-hidden="true"><path d="M-60 -30 L-52 -84 L-16 -56Z M60 -30 L52 -84 L16 -56Z" fill="#4b4f60" stroke="#17131f" stroke-width="7" stroke-linejoin="round"/><path d="M-60 -6 C-64 -50 -30 -66 0 -66 C30 -66 64 -50 60 -6 L76 8 L58 12 C52 34 26 44 0 44 C-26 44 -52 34 -58 12 L-76 8 Z" fill="#8a8fa3" stroke="#17131f" stroke-width="7" stroke-linejoin="round"/><path d="M-34 14 C-34 -4 -14 -6 0 -2 C14 -6 34 -4 34 14 C34 34 14 40 0 40 C-14 40 -34 34 -34 14Z" fill="#d9dbe4"/><path d="M-60 -6 C-52 -30 -18 -26 0 -12 C18 -26 52 -30 60 -6 C52 14 22 12 0 4 C-22 12 -52 14 -60 -6Z" fill="#17131f"/><circle cx="-22" cy="-8" r="10" fill="#fff"/><circle cx="22" cy="-8" r="10" fill="#fff"/><circle cx="-20" cy="-6" r="5" fill="#17131f"/><circle cx="24" cy="-6" r="5" fill="#17131f"/><path d="M-9 8 Q0 4 9 8 Q6 16 0 17 Q-6 16 -9 8Z" fill="#17131f"/></svg>
+      <span>Trash Pandas</span>
+    </a>
+    <div class="links scroll">
+      <a href="#alley">Alley</a><a href="#game">Find the Panda</a><a href="#maker">Your raccoon</a><a href="#gallery">Gallery</a><a href="#how">How it works</a><a href="#trash">$TRASH</a><a href="#faq">FAQ</a>
+    </div>
+    <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound off. Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sound</span></button>
+  </div>
+</nav>
+
+<header class="hero" id="alley">
+  <div class="alley" id="alleyHost">
+    <div class="hud">
+      <div class="badge" id="badge"><i></i><span>Simulated data</span></div>
+      <button class="pause" id="pause" type="button" aria-pressed="false">Pause</button>
+    </div>
+    <div class="ticker" aria-live="polite" id="ticker">The alley is waking up…</div>
+  </div>
+  <div class="hero-copy">
+    <h1 class="wm" id="wordmark" aria-label="Trash Pandas"></h1>
+    <p class="lead">Every private Zcash transaction is a raccoon diving into a dumpster and coming out somewhere else with a new mask. <b>Nobody can ever tell which raccoon is which.</b></p>
+    <div class="cta"><a class="btn" href="#game">Find the Panda</a><a class="btn ghost" href="#maker">Make your raccoon</a></div>
+    <dl class="stats" id="stats">
+      <div><dt>Raccoons tonight</dt><dd id="sTonight">0</dd></div>
+      <div><dt>Wearing masks</dt><dd id="sMasked">0%</dd></div>
+      <div><dt>Trash level</dt><dd id="sLevel">…</dd></div>
+      <div><dt>Last truck</dt><dd id="sBlock">…</dd></div>
+    </dl>
+    <p class="note" id="dataNote">Demo mode: the raccoons follow a believable simulation of Zcash traffic, not live transactions.</p>
+  </div>
+</header>
+
+<section class="film" id="film" aria-label="The story, as a scroll cartoon">
+  <div class="reel" id="reel">
+    <div class="film-sticky">
+      <div class="film-stage" id="filmStage"></div>
+      <div class="film-cap" aria-live="polite"><h2 id="capT">Meet a raccoon.</h2><p id="capX">Rainy night. One raccoon. One very private snack run.</p></div>
+      <ol class="film-dots" id="filmDots" aria-hidden="true"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band game-band" id="game">
+  <div class="wrap">
+    <div class="game-head">
+      <div>
+        <h2>Find the Panda</h2>
+        <p>Pick a raccoon. Watch it dive. Find it again. Free to play: no money, no prizes, no chance.</p>
+      </div>
+      <div class="found" aria-live="polite">
+        <span>Times anyone has found the panda</span>
+        <b class="g-found">0</b>
+        <small>Your tries: <span class="g-tries">0</span></small>
+      </div>
+    </div>
+    <div class="game">
+      <div class="game-stage" id="gameStage"></div>
+      <div class="game-ui" id="gameUi">
+        <p class="g-step">Step 1 of 3</p>
+        <h3 class="g-title">Pick your raccoon.</h3>
+        <p class="g-text" aria-live="polite">Tap one. Memorise that face. (It will not help.)</p>
+        <button class="btn g-dive" type="button" hidden>Dive in!</button>
+        <div class="g-result" hidden>
+          <div class="failcard">
+            <div class="fc-art"></div>
+            <div class="fc-body">
+              <p class="fc-big">I tried. The panda is gone. 🦝</p>
+              <p>Lost: <b class="fc-name"></b></p>
+              <p>Odds: <b class="fc-odds"></b> · Try <b class="fc-try"></b></p>
+              <p class="fc-line"></p>
+              <p class="fc-url">trashpandas · Find the Panda</p>
+            </div>
+          </div>
+          <div class="row"><button class="btn g-again" type="button">Try again (lol)</button><button class="btn ghost g-copy" type="button">Copy share text</button></div>
+          <p class="small">Screenshot the card and post it. Fail cards are the whole meta.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band trailer-band" id="trailer">
+  <div class="wrap trailer">
+    <div>
+      <h2>The trailer</h2>
+      <p>45 seconds of raccoons, rendered frame by frame. Sound is off until you turn it on.</p>
+      <div class="row"><button class="btn" id="vSound" type="button">Turn sound on</button></div>
+      <p class="small">Plus a square loop for X and a vertical cut for TikTok and Reels:</p>
+      <div class="clips"><video class="clip" src="media/clip-square.mp4" muted loop playsinline preload="none" aria-label="Square clip for X"></video><video class="clip" src="media/clip-vertical.mp4" muted loop playsinline preload="none" aria-label="Vertical clip for TikTok and Reels"></video></div>
+    </div>
+    <div class="vid"><video id="vid" src="media/trailer.mp4" poster="media/poster.jpg" muted loop playsinline controls preload="metadata"></video></div>
+  </div>
+</section>
+
+<section class="band maker-band" id="maker">
+  <div class="wrap maker">
+    <div class="card-col">
+      <div class="pcard" id="pcard">
+        <div class="pc-top"><span class="pc-no" id="mNo">#0000</span><span class="pc-rar" id="mRar">Common</span></div>
+        <div class="pc-art" id="mArt"></div>
+        <h3 id="mName">…</h3>
+        <p class="pc-quote" id="mQuote"></p>
+        <ul class="pc-traits" id="mTraits"></ul>
+      </div>
+    </div>
+    <div class="maker-ui">
+      <h2>Make your raccoon</h2>
+      <p>Type anything: your name, your wallet, your cat. Same words, same raccoon, forever. There are <b id="mCombos">…</b> possible raccoons.</p>
+      <label for="mSeed">Raccoon seed</label>
+      <div class="seedrow"><input id="mSeed" type="text" maxlength="64" autocomplete="off" spellcheck="false" value="satoshi's cat"><button class="btn" id="mRoll" type="button">Surprise me</button></div>
+      <p class="label">Mood</p>
+      <div class="moods" id="mMoods" role="radiogroup" aria-label="Mood">
+        <button type="button" data-x="sneaky" aria-pressed="true">Sneaky</button><button type="button" data-x="happy" aria-pressed="false">Happy</button><button type="button" data-x="smug" aria-pressed="false">Smug</button><button type="button" data-x="shock" aria-pressed="false">Shook</button><button type="button" data-x="sad" aria-pressed="false">Sad</button>
+      </div>
+      <div class="mint">
+        <button class="btn" type="button" disabled>Mint as a Panda Card · at launch</button>
+        <p class="small">Panda Cards will be compressed NFTs on Solana: cheap to mint, fun to collect, no promises of value.</p>
+      </div>
+      <details><summary>Card metadata (Metaplex JSON)</summary><div class="code"><button type="button" class="copy" id="mCopy">Copy</button><pre id="mJson"></pre></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band gallery-band" id="gallery">
+  <div class="wrap">
+    <div class="rotd">
+      <div class="rotd-art" id="rArt"></div>
+      <div>
+        <p class="kicker">Raccoon of the Day · <span id="rDate"></span></p>
+        <h2 id="rName">…</h2>
+        <p id="rBio"></p>
+        <p class="small">Soon: $TRASH holders vote on the Raccoon of the Day's name, and it gets the best spot in the alley.</p>
+      </div>
+    </div>
+    <h2 class="gh">Alley regulars</h2>
+    <div class="grid" id="grid"></div>
+    <div class="row center"><button class="btn ghost" id="more" type="button">More raccoons</button></div>
+  </div>
+</section>
+
+<section class="band how-band" id="how">
+  <div class="wrap">
+    <h2>How the dumpster works</h2>
+    <p class="sub">Zcash privacy, explained with garbage.</p>
+    <ol class="steps" id="steps"></ol>
+    <div class="vs">
+      <div class="vs-col masked">
+        <div class="vs-art" id="vsA"></div>
+        <h3>Masked raccoon <small>shielded transaction</small></h3>
+        <ul><li><span>Who sent it</span><b>secret</b></li><li><span>Who got it</span><b>secret</b></li><li><span>How much</span><b>secret</b></li><li><span>Was it valid?</span><b>yes, proven</b></li></ul>
+      </div>
+      <div class="vs-col bare">
+        <div class="vs-art" id="vsB"></div>
+        <h3>Clumsy raccoon <small>transparent transaction</small></h3>
+        <ul><li><span>Who sent it</span><b>everyone saw</b></li><li><span>Who got it</span><b>everyone saw</b></li><li><span>How much</span><b>everyone saw</b></li><li><span>Was it valid?</span><b>yes</b></li></ul>
+      </div>
+    </div>
+    <p class="small center">Raccoon size in the alley only uses what's public: the visible amount for clumsy raccoons, and the transaction's size for masked ones. Masked amounts stay secret, even from us.</p>
+  </div>
+</section>
+
+<section class="band trash-band" id="trash">
+  <div class="wrap">
+    <div class="trash-head">
+      <div><h2>$TRASH</h2>
+      <p class="sub">A meme token on Solana for people who think privacy is cute. Hold it, get raccoon perks. That's it. That's the utility.</p></div>
+      <div class="trash-art" id="trashArt"></div>
+    </div>
+    <div class="perks">
+      <div><h3>Skins</h3><p>Unlock rare masks and hats for your raccoon: disco, halo, the legendary trash-can lid.</p></div>
+      <div><h3>Name the Raccoon of the Day</h3><p>Holders suggest and vote. Winner gets immortalised. For a day.</p></div>
+      <div><h3>Get featured</h3><p>Your raccoon waddles through the live alley with a little spotlight.</p></div>
+      <div><h3>Vote on alley events</h3><p>Rain night, Halloween, snow day, disco dumpster. You pick the weather.</p></div>
+    </div>
+    <div class="honest">
+      <p><b>Real talk.</b> $TRASH is a meme. It is not an investment, it has no roadmap to riches, and nobody promises it will be worth anything. Not financial advice. Never spend money you'd miss.</p>
+      <p><b>No contract address yet.</b> Anyone posting one before we do is a raccoon impostor.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band road-band" id="roadmap">
+  <div class="wrap">
+    <h2>Roadmap <small>no dates, no promises, just vibes</small></h2>
+    <ol class="road" id="road"></ol>
+  </div>
+</section>
+
+<section class="band faq-band" id="faq">
+  <div class="wrap faq">
+    <h2>FAQ</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-wm" id="footWm"></div>
+    <p>TRASH PANDAS is a fan-made meme project. Not affiliated with Electric Coin Co., the Zcash Foundation, Shielded Labs or Solana. The raccoons only steal snacks. Nothing here is financial advice. Find the Panda is free and has no prizes.</p>
+    <p class="small">Also from this alley: <a href="https://the-fog-seven.vercel.app">THE FOG</a>, a live 3D map of Zcash's shielded pool.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

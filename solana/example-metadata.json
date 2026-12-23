@@ -1,0 +1,56 @@
+{
+  "name": "Lil Truffle Gutterball #6655",
+  "symbol": "PANDA",
+  "description": "Romantic trash panda. Favourite snack: nachos, unclear origin. \"Dumpster in, mystery out.\" One of 299,520 possible raccoons. Just for fun: no value promised.",
+  "image": "https://YOUR-DOMAIN/cards/example.png",
+  "external_url": "https://trashpandas.example/#raccoon-satoshi's%20cat",
+  "seller_fee_basis_points": 0,
+  "attributes": [
+    {
+      "trait_type": "Fur",
+      "value": "Midnight"
+    },
+    {
+      "trait_type": "Mask",
+      "value": "Disco Glitter"
+    },
+    {
+      "trait_type": "Hat",
+      "value": "Backwards Cap"
+    },
+    {
+      "trait_type": "Accessory",
+      "value": "Snack Backpack"
+    },
+    {
+      "trait_type": "Personality",
+      "value": "Romantic"
+    },
+    {
+      "trait_type": "Favourite Snack",
+      "value": "nachos, unclear origin"
+    },
+    {
+      "trait_type": "Rarity",
+      "value": "Epic"
+    },
+    {
+      "trait_type": "Chonk",
+      "value": 98,
+      "display_type": "boost_percentage"
+    },
+    {
+      "trait_type": "Seed",
+      "value": "satoshi's cat"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "https://YOUR-DOMAIN/cards/example.png",
+        "type": "image/png"
+      }
+    ]
+  }
+}

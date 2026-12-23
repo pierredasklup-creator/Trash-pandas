@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Trash Pandas trailer renderer</title>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b0a18;color:#fff;font-family:Nunito,system-ui}
+#root{position:relative;width:100vw;height:100vh;overflow:hidden}
+.layer{position:absolute;inset:0;opacity:0}
+.layer.on{opacity:1}
+#film .film-svg,#alley .alley-svg,#alley .alley-rain{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:4vw;top:5vh;max-width:56vw;background:rgba(11,10,24,.86);border:.4vw solid #17131f;box-shadow:0 .6vw 0 #17131f;border-radius:2vw;padding:1.6vw 2.2vw;opacity:0}
+.cap h2{margin:0;font:400 4.2vw/1.05 'Luckiest Guy';color:#f4b728}
+.cap p{margin:.6vw 0 0;font-weight:800;font-size:1.9vw}
+#cards{background:radial-gradient(circle at 50% 60%,#3b2160,#120f24 70%)}
+.card{position:absolute;left:0;top:0;width:15vw;background:linear-gradient(160deg,#2b2350,#1b1636);border:.35vw solid #17131f;border-radius:1.6vw;padding:.8vw;box-shadow:0 .6vw 0 #17131f}
+.card .art{background:radial-gradient(circle at 50% 70%,#3d2f72,#1b1636 70%);border-radius:1vw}
+.card svg{width:100%;display:block}
+.card b{display:block;font:400 1.6vw 'Luckiest Guy';color:#f4b728;margin-top:.4vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card small{font-weight:800;font-size:1vw;color:#bdb5dc}
+#end{background:radial-gradient(circle at 50% 45%,#3a1f5c,#0b0a18 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center}
+#end .wm{width:46vw}
+#end .wm svg{width:100%;display:block}
+#end .zero{font:400 2.4vw 'Luckiest Guy';color:#fff}
+#end .zero b{color:#f4b728;font-size:4vw}
+#end .fine{font-weight:800;font-size:1.4vw;color:#bdb5dc}
+#end .sideL,#end .sideR{position:absolute;bottom:4vh;width:22vw}#end .sideL{left:3vw}#end .sideR{right:3vw}#end svg{display:block;width:100%}.vt #end .sideL,.vt #end .sideR{width:34vw;bottom:2vh}.sq #end .sideL,.sq #end .sideR{width:20vw;bottom:1vh}.sq #end{justify-content:flex-start;padding-top:12vh}
+#film{transform-origin:27% 88%}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+/* square + vertical */
+.sq .cap,.vt .cap{left:4vw;right:4vw;max-width:none;top:auto;bottom:4vh;padding:3vw 4vw;border-radius:4vw;border-width:.8vw}
+.sq .cap h2,.vt .cap h2{font-size:8.4vw}
+.sq .cap p,.vt .cap p{font-size:4vw;margin-top:1.2vw}
+.vt #film,.vt #alley{bottom:auto;height:80%}
+.sq .card,.vt .card{width:30vw;padding:1.6vw;border-radius:3vw}
+.sq .card b,.vt .card b{font-size:3.4vw}.sq .card small,.vt .card small{font-size:2.2vw}
+.sq #end .wm,.vt #end .wm{width:84vw}
+.sq #end .zero,.vt #end .zero{font-size:5vw}.sq #end .zero b,.vt #end .zero b{font-size:9vw}
+.sq #end .fine,.vt #end .fine{font-size:3vw}
+.vt .cap{bottom:6vh}
+</style></head>
+<body><div id="root">
+  <div class="layer" id="film"></div>
+  <div class="layer" id="alley"></div>
+  <div class="layer" id="cards"></div>
+  <canvas id="rain" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+  <div class="layer" id="end"><div class="sideL" id="sideL"></div><div class="sideR" id="sideR"></div><div class="wm" id="wm"></div><div class="zero">Times anyone has found the panda: <b>0</b></div><div class="fine">Meme on Solana · inspired by Zcash · not financial advice</div></div>
+  <div class="cap" id="cap"><h2 id="capT"></h2><p id="capX"></p></div>
+  <div id="flash"></div>
+</div>
+<script type="module">
+import { createFilm } from '../site/js/film.js';
+import { createAlley } from '../site/js/alley.js';
+import { createSimulation } from '../site/core/feed.js';
+import { generateRaccoon } from '../site/core/raccoon.js';
+import { raccoonCardSVG, wordmarkSVG } from '../site/js/art.js';
+import { SFX, rainBed } from '../site/js/sound.js';
+
+const q = new URLSearchParams(location.search);
+const format = q.get('format') || 'wide'; // wide | square | vertical
+document.getElementById('root').classList.add(format === 'square' ? 'sq' : format === 'vertical' ? 'vt' : 'wd');
+const $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eb = (t) => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;
+
+await document.fonts.load("40px 'Luckiest Guy'");
+await document.fonts.load("800 20px Nunito");
+await document.fonts.ready;
+
+// ---------- timelines ----------
+const WIDE = [
+  { a: 0, b: 3, k: 'film', p: [0.035, 0.12], zoom: [1.7, 1.45], cap: ['Rainy night.', 'One raccoon. One very private snack run.'] },
+  { a: 3, b: 6, k: 'film', p: [0.12, 0.24], zoom: [1.45, 1], cap: ['Meet the dumpster.', 'Zcash calls it the shielded pool.'] },
+  { a: 6, b: 10, k: 'film', p: [0.24, 0.5], zoom: [1, 1.08], cap: ['In it goes.', 'Every private Zcash transaction is a raccoon diving in.'] },
+  { a: 10, b: 14, k: 'film', p: [0.5, 0.68], cap: ['Out come… raccoons?', 'New masks. New hats. Which one went in?'] },
+  { a: 14, b: 18, k: 'film', p: [0.68, 0.84], cap: ['Nobody has ever found the panda.', "Not us. Not you. That's maths, not magic."] },
+  { a: 18, b: 22, k: 'film', p: [0.84, 1], cap: ['Now picture the whole alley.', 'Every masked raccoon helps every other one hide.'] },
+  { a: 22, b: 25, k: 'alley', cap: ['The alley runs on Zcash.', 'One raccoon per transaction.'] },
+  { a: 25, b: 28.5, k: 'alley', cap: ['Masked ones dive in.', 'Clumsy, mask-less ones trip in public.'] },
+  { a: 28.5, b: 32, k: 'alley', cap: ['New block?', 'Garbage truck.'] },
+  { a: 32, b: 38, k: 'cards', cap: ['Make your raccoon.', '299,520 possible trash pandas. Collect them as Panda Cards.'] },
+  { a: 38, b: 41, k: 'film', p: [0.76, 0.8], cap: ['Find the Panda.', 'Free to play. Impossible to win. Very fun to fail.'] },
+  { a: 41, b: 45, k: 'end' },
+];
+const SHORT = [
+  { a: 0, b: 3.5, k: 'film', p: [0.28, 0.5], cap: ['In it goes.', 'Every private Zcash transaction is a raccoon diving in.'] },
+  { a: 3.5, b: 7, k: 'film', p: [0.5, 0.68], cap: ['Which one went in?', 'New masks. New hats. No receipts.'] },
+  { a: 7, b: 10, k: 'film', p: [0.68, 0.82], cap: ['Nobody has ever found the panda.', "That's maths, not magic."] },
+  { a: 10, b: 12.5, k: 'film', p: [0.84, 1], cap: ['Join the alley.', 'TRASH PANDAS'] },
+  { a: 12.5, b: 15, k: 'end' },
+];
+const VERT = [
+  { a: 0, b: 4, k: 'alley', cap: ['Every private Zcash transaction…', '…is a raccoon diving into a dumpster.'] },
+  ...SHORT.map((s) => ({ ...s, a: s.a + 4, b: s.b + 4 })),
+];
+const TL = format === 'wide' ? WIDE : format === 'square' ? SHORT : VERT;
+const DURATION = TL[TL.length - 1].b;
+
+// ---------- scenes ----------
+const film = createFilm($('#film'), { wide: format === 'wide', idp: 'tf-' });
+const cues = [];
+let nowT = 0;
+const soundProxy = { play: (n) => cues.push([nowT, n]) };
+const alley = createAlley($('#alley'), { seed: 'trailer', sound: soundProxy, interactive: false });
+const sim = createSimulation({ seed: 'trailer', txPerMinute: 70 });
+alley.handle({ type: 'pool', shieldedZec: 5.12e6, supplyZec: 16.4e6 });
+alley.seedCrowd(5);
+for (let i = 0; i < 4 * 30; i++) { for (const e of sim.advance(1 / 30)) if (e.type !== 'block') alley.handle(e); alley.tick(1 / 30); }
+cues.length = 0;
+const alleyScript = format === 'wide'
+  ? [[22.2, () => alley.spawn('shielded', { actions: 30 })], [22.8, () => alley.spawn('transparent', { zec: 18.5 })], [25.1, () => alley.spawn('shielding', { zec: 42 })], [25.6, () => alley.spawn('transparent', { zec: 3.3 })], [26.4, () => alley.spawn('shielded')], [28.6, () => alley.truck(3590417)]]
+  : [[0.2, () => alley.spawn('shielded', { actions: 30 })], [0.8, () => alley.spawn('transparent', { zec: 18.5 })], [1.6, () => alley.spawn('shielding', { zec: 42 })]];
+
+// cards
+const cardEls = [];
+const n = format === 'wide' ? 8 : 4;
+for (let i = 0; i < n; i++) {
+  const r = generateRaccoon('trailer-card-' + (i * 7 + 3));
+  const d = document.createElement('div');
+  d.className = 'card';
+  d.innerHTML = `<div class="art">${raccoonCardSVG(r, { expression: ['happy', 'smug', 'sneaky', 'shock'][i % 4], pad: 10, crown: r.rarity === 'legendary' })}</div><b>${r.name}</b><small>${r.rarityName} · ${r.mask.name}</small>`;
+  $('#cards').append(d);
+  cardEls.push(d);
+}
+$('#wm').innerHTML = wordmarkSVG();
+$('#sideL').innerHTML = raccoonCardSVG(generateRaccoon('end-left-2'), { expression: 'happy', crown: true });
+$('#sideR').innerHTML = raccoonCardSVG(generateRaccoon('end-right-5'), { expression: 'smug' });
+const rc = $('#rain'), rctx = rc.getContext('2d');
+rc.width = innerWidth; rc.height = innerHeight;
+let rs = 7;
+const rr = () => { rs = (rs * 16807) % 2147483647; return rs / 2147483647; };
+const drops = Array.from({ length: Math.round(innerWidth * innerHeight / 8000) }, () => ({ x: rr() * innerWidth * 1.2, y: rr() * innerHeight, v: 0.8 + rr() * 0.6, l: 14 + rr() * 18 }));
+function drawRain(on) {
+  rctx.clearRect(0, 0, rc.width, rc.height);
+  if (!on) return;
+  rctx.strokeStyle = 'rgba(190,200,255,.4)'; rctx.lineWidth = 1.6; rctx.beginPath();
+  for (const d of drops) { d.y += d.v * 46; d.x -= d.v * 8; if (d.y > rc.height) { d.y = -30; d.x = rr() * rc.width * 1.2; } rctx.moveTo(d.x, d.y); rctx.lineTo(d.x + d.l * 0.18, d.y - d.l); }
+  rctx.stroke();
+}
+
+// film sound cues by progress thresholds
+const FILM_CUES = [[0.03, 'chirp'], [0.31, 'creak'], [0.36, 'whoosh'], [0.44, 'slam'], [0.445, 'rummage'], [0.52, 'pop'], [0.545, 'pop'], [0.57, 'pop'], [0.595, 'pop'], [0.62, 'pop'], [0.7, 'sad'], [0.86, 'ding'], [0.88, 'chirp'], [0.92, 'chirp']];
+let lastP = null, lastSeg = -1;
+
+function show(id) { for (const l of document.querySelectorAll('.layer')) l.classList.toggle('on', l.id === id); }
+
+window.DURATION = DURATION;
+window.cues = cues;
+window.renderFrame = (t) => {
+  nowT = t;
+  const i = TL.findIndex((s) => t >= s.a && t < s.b);
+  const s = TL[i === -1 ? TL.length - 1 : i];
+  const k = clamp((t - s.a) / (s.b - s.a));
+  if (i !== lastSeg) { lastSeg = i; lastP = null; if (s.k === 'cards') cues.push([t, 'whoosh']); if (s.k === 'end') cues.push([t, 'slam'], [t + 0.15, 'ding']); }
+  show(s.k);
+  if (s.k === 'film') {
+    const p = lerp(s.p[0], s.p[1], k);
+    if (lastP !== null) for (const [cp, name] of FILM_CUES) if (lastP < cp && p >= cp) cues.push([t, name]);
+    lastP = p;
+    film.render(p, t);
+    const z = s.zoom ? lerp(s.zoom[0], s.zoom[1], k * k * (3 - 2 * k)) : 1;
+    $('#film').style.transform = `scale(${z.toFixed(4)})`;
+  }
+  drawRain(s.k === 'film' || s.k === 'end' ? 1 : 0);
+  if (s.k === 'alley') {
+    for (const [at, fn] of alleyScript) if (at >= t - 1 / 60 && at < t + 1 / 60) fn();
+    for (const e of sim.advance(1 / 30)) if (e.type !== 'block') alley.handle(e);
+    alley.tick(1 / 30);
+  }
+  if (s.k === 'cards') {
+    const cols = format === 'wide' ? 4 : 2, W = innerWidth, H = innerHeight;
+    cardEls.forEach((c, j) => {
+      const row = Math.floor(j / cols), col = j % cols;
+      const cw = c.offsetWidth, ch = c.offsetHeight;
+      const gx = (W - cols * cw) / (cols + 1), rows = Math.ceil(cardEls.length / cols);
+      const gap = H * 0.03, total = rows * ch + (rows - 1) * gap;
+      const top = format === 'wide' ? H * 0.28 : H * 0.04, avail = format === 'wide' ? H * 0.74 : H * 0.6;
+      const gy = top + Math.max(0, (avail - total) / 2);
+      const x = gx + col * (cw + gx), y = gy + row * (ch + gap);
+      const kk = clamp((t - s.a - j * 0.18) / 0.6);
+      const rot = (1 - eb(kk)) * (j % 2 ? 40 : -40) + Math.sin(t * 2 + j) * 2;
+      c.style.transform = `translate(${x}px, ${y + (1 - eb(kk)) * H}px) rotate(${rot}deg)`;
+    });
+    if (format === 'wide') for (let j = 0; j < cardEls.length; j++) { const at = s.a + j * 0.18 + 0.3; if (t >= at && t < at + 1 / 30) cues.push([t, 'pop']); }
+  }
+  if (s.k === 'end') {
+    const kk = clamp((t - s.a) / 0.5);
+    $('#wm').style.transform = `scale(${eb(kk).toFixed(3)}) rotate(${Math.sin(t * 3) * 1.5}deg)`;
+    const k2 = clamp((t - s.a - 0.3) / 0.5);
+    $('#sideL').style.transform = `translateY(${((1 - eb(k2)) * 60 - Math.abs(Math.sin(t * 5)) * 4).toFixed(1)}vh) rotate(${Math.sin(t * 4) * 4}deg)`;
+    $('#sideR').style.transform = `translateY(${((1 - eb(k2)) * 60 - Math.abs(Math.sin(t * 5 + 1)) * 4).toFixed(1)}vh) rotate(${-Math.sin(t * 4) * 4}deg)`;
+  }
+  // captions
+  const cap = $('#cap');
+  if (s.cap) {
+    const ci = clamp(k * (s.b - s.a) / 0.35), co = clamp((s.b - t) / 0.25);
+    $('#capT').textContent = s.cap[0]; $('#capX').textContent = s.cap[1];
+    cap.style.opacity = Math.min(ci, co);
+    cap.style.transform = `translateY(${(1 - eb(ci)) * 30}px) rotate(${(1 - ci) * -3}deg)`;
+  } else cap.style.opacity = 0;
+  // little white flash on the slam
+  const fl = $('#flash');
+  fl.style.opacity = cues.some(([ct, n]) => n === 'slam' && t - ct >= 0 && t - ct < 0.1) ? 0.18 : 0;
+};
+
+// ---------- soundtrack (same synth as the site, rendered offline) ----------
+window.renderAudio = async () => {
+  const sr = 44100, ctx = new OfflineAudioContext(2, Math.ceil(sr * DURATION), sr);
+  const master = ctx.createGain(); master.gain.value = 0.8;
+  const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+  rainBed(ctx, master, 0, 0.035);
+  const sfx = ctx.createGain(); sfx.gain.value = 0.9; sfx.connect(master);
+  for (const [t, name] of cues) if (SFX[name] && t < DURATION - 0.2) SFX[name](ctx, sfx, t + 0.01, 1);
+  // music: a sneaky lo-fi groove, 96 bpm, A minor
+  const mus = ctx.createGain(); mus.gain.value = 0.55; mus.connect(master);
+  const beat = 60 / 96;
+  const note = (f, t, d, type = 'triangle', v = 0.12) => {
+    const o = ctx.createOscillator(); o.type = type; o.frequency.value = f;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(mus); o.start(t); o.stop(t + d + 0.05);
+  };
+  const kick = (t) => { const o = ctx.createOscillator(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.12); const g = ctx.createGain(); g.gain.setValueAtTime(0.6, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.25); o.connect(g); g.connect(mus); o.start(t); o.stop(t + 0.3); };
+  const noiseHit = (t, f, d, v) => { const b = ctx.createBuffer(1, sr * d, sr), ch = b.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length) ** 2; const s = ctx.createBufferSource(); s.buffer = b; const fl = ctx.createBiquadFilter(); fl.type = 'highpass'; fl.frequency.value = f; const g = ctx.createGain(); g.gain.value = v; s.connect(fl); fl.connect(g); g.connect(mus); s.start(t); };
+  const A = 110, prog = [[A, 0], [A * 4 / 5 * 1.0, 0], [A * 2 / 3 * 1.2, 0], [A * 3 / 4, 0]]; // Am F C G-ish roots
+  const roots = [110, 87.31, 130.81, 98];
+  const scale = [440, 523.25, 587.33, 659.25, 783.99, 880];
+  const intro = format === 'wide' ? 3 : 0;
+  for (let bar = 0; bar * 4 * beat < DURATION; bar++) {
+    const t0 = bar * 4 * beat;
+    const root = roots[bar % 4];
+    // bass: walking pizzicato
+    [0, 1.5, 2, 3].forEach((b, j) => note(root * (j === 2 ? 1.5 : 1), t0 + b * beat, beat * 0.45, 'triangle', 0.22));
+    if (t0 >= intro) {
+      for (let b = 0; b < 4; b++) {
+        if (b === 0 || b === 2) kick(t0 + b * beat);
+        if (b === 1 || b === 3) noiseHit(t0 + b * beat, 1800, 0.18, 0.25);
+        noiseHit(t0 + b * beat + beat / 2, 7000, 0.05, 0.12);
+        noiseHit(t0 + b * beat, 7000, 0.04, 0.08);
+      }
+      // sneaky plucked melody (deterministic)
+      for (let s = 0; s < 8; s++) if ((bar * 13 + s * 7) % 5 < 2) note(scale[(bar * 3 + s * 5) % scale.length] / (s % 3 === 0 ? 2 : 1), t0 + s * beat / 2, 0.22, 'square', 0.035);
+    }
+  }
+  // fade out
+  const buf = await ctx.startRendering();
+  const L = buf.getChannelData(0), R = buf.getChannelData(1);
+  const fade = sr * 1.2;
+  for (let i = 0; i < fade; i++) { const g = i / fade; L[L.length - 1 - i] *= g; R[R.length - 1 - i] *= g; }
+  // to 16-bit WAV, base64
+  const n = L.length, ab = new ArrayBuffer(44 + n * 4), v = new DataView(ab);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 4, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 4, true);
+  for (let i = 0; i < n; i++) { v.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[i])) * 32767, true); v.setInt16(46 + i * 4, Math.max(-1, Math.min(1, R[i])) * 32767, true); }
+  let bin = ''; const u8 = new Uint8Array(ab); for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(bin);
+};
+window.ready = true;
+</script></body></html>

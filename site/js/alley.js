@@ -650,5 +650,6 @@ export function fmtZec(z) {
   if (z == null) return '???';
   if (z >= 1000) return Math.round(z).toLocaleString('en-US');
   if (z >= 10) return z.toFixed(1);
-  return z.toFixed(2);
+  if (z >= 0.01 || z === 0) return z.toFixed(2);
+  return String(+z.toPrecision(2)); // tiny amounts: 0.002, not 0.00
 }

@@ -20,9 +20,12 @@ export default async function handler(req, res) {
     const payload = {
       block: { height: stats.best_block_height ?? stats.blocks, time: stats.best_block_time, txCount: stats.transactions_24h ? Math.round(stats.transactions_24h / 1152) : 0 },
       // Shielded pool size: set ZCASH_SHIELDED_ZEC from a trusted source if Blockchair doesn't expose it.
+      // Blockchair's stats don't include the shielded pool, and its circulation field isn't usable
+      // for Zcash. Set both in Vercel (ZCASH_SHIELDED_ZEC, ZCASH_SUPPLY_ZEC) to show real numbers;
+      // otherwise the site keeps its estimate and labels it "(est.)".
       pool: {
-        shieldedZec: Number(process.env.ZCASH_SHIELDED_ZEC) || (stats.shielded_value ?? 0) / 1e8 || null,
-        supplyZec: (stats.circulation ?? 0) / 1e8 || null,
+        shieldedZec: Number(process.env.ZCASH_SHIELDED_ZEC) || null,
+        supplyZec: Number(process.env.ZCASH_SUPPLY_ZEC) || ((stats.circulation ?? 0) > 0 ? stats.circulation / 1e8 : null),
       },
       mempool: mem,
     };

@@ -49,7 +49,9 @@ export function classifyTx(tx) {
 /** Normalise a whole payload from our /api/zcash proxy (see api/zcash.js). */
 export function normalizePayload(p) {
   const out = [];
-  if (p?.pool) out.push({ type: 'pool', shieldedZec: num(p.pool.shieldedZec), supplyZec: num(p.pool.supplyZec), t: Date.now() });
+  // Only trust pool numbers that make sense (explorers sometimes return null or nonsense here).
+  const sh = num(p?.pool?.shieldedZec), su = num(p?.pool?.supplyZec);
+  if (sh > 0 && su > 0 && sh <= su) out.push({ type: 'pool', shieldedZec: sh, supplyZec: su, t: Date.now() });
   if (p?.block) out.push({ type: 'block', height: num(p.block.height), txCount: num(p.block.txCount), t: Date.parse(p.block.time) || Date.now() });
   for (const tx of p?.mempool ?? []) out.push(classifyTx(tx));
   return out;

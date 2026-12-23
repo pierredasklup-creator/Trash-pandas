@@ -67,3 +67,11 @@ test('whales get crowns', () => {
   assert.equal(raccoonSize({ kind: 'transparent', zec: 1 }).whale, false);
   assert.equal(raccoonSize({ kind: 'shielded', actions: 30 }).whale, true);
 });
+
+test('normalizePayload drops nonsense pool numbers instead of emptying the gauge', () => {
+  const types = (pool) => normalizePayload({ pool }).map((e) => e.type);
+  assert.deepEqual(types({ shieldedZec: null, supplyZec: -3387734.6 }), []);
+  assert.deepEqual(types({ shieldedZec: 0, supplyZec: 16e6 }), []);
+  assert.deepEqual(types({ shieldedZec: 20e6, supplyZec: 16e6 }), []);
+  assert.deepEqual(types({ shieldedZec: 5e6, supplyZec: 16e6 }), ['pool']);
+});

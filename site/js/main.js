@@ -33,6 +33,7 @@ import { raccoonSVG, raccoonCardSVG, dumpsterSVG, binSVG, wordmarkSVG, esc } fro
   /* ---------- the live alley ---------- */
   const host = $('#alleyHost');
   let shieldedSeen = 0;
+  let liveNow = false, realPool = false; // realPool: true once the live feed reports a real shielded-pool size
   const alley = createAlley(host, {
     seed: 'tonight-' + localDateString(),
     reduced,
@@ -41,7 +42,7 @@ import { raccoonSVG, raccoonCardSVG, dumpsterSVG, binSVG, wordmarkSVG, esc } fro
     onStats(s) {
       $('#sTonight').textContent = s.tonight.toLocaleString('en-US');
       $('#sMasked').textContent = s.tonight ? Math.round((s.masked / s.tonight) * 100) + '%' : '…';
-      if (s.shieldedZec) $('#sLevel').textContent = (s.shieldedZec / 1e6).toFixed(2) + 'M ZEC';
+      if (s.shieldedZec) $('#sLevel').textContent = (s.shieldedZec / 1e6).toFixed(2) + 'M ZEC' + (s.mode === 'live' && !realPool ? ' (est.)' : '');
       if (s.height) $('#sBlock').textContent = '#' + s.height.toLocaleString('en-US');
       const live = s.mode === 'live';
       $('#badge').classList.toggle('live', live);
@@ -58,6 +59,8 @@ import { raccoonSVG, raccoonCardSVG, dumpsterSVG, binSVG, wordmarkSVG, esc } fro
     mode: canLive ? 'auto' : 'sim',
     seed: 'tonight-' + localDateString(),
     onEvent(e) {
+      if (e.type === 'status') liveNow = e.mode === 'live';
+      if (e.type === 'pool' && liveNow) realPool = true;
       if (e.type === 'tx' && (e.kind === 'shielded' || e.kind === 'shielding')) shieldedSeen++;
       alley.handle(e);
     },

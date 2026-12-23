@@ -28,16 +28,16 @@ Sound is off by default (button in the top bar). Reduced-motion settings are res
 | Thing | Status today |
 |---|---|
 | Website, art, animation, game, raccoon maker, gallery | ✅ Done and working |
-| Alley data | 🟡 **Simulated** in the preview, labelled "Simulated data". On your own domain it tries live data through `api/zcash.js`, and falls back to the simulation automatically if that fails. Live mode is written but **not yet tested against the real API** (this build environment couldn't reach it). |
-| Trash level (shielded ZEC) | 🟡 An estimate in the simulation. For live mode, set `ZCASH_SHIELDED_ZEC` or wire a trusted source (see below). |
+| Alley data | ✅ **Live** on the Vercel site (https://trash-pandas-kappa.vercel.app): real block height and real mempool transactions through `api/zcash.js`, checked on 23 Dec 2026. The Claude preview stays on the simulation and says so. If the proxy ever fails, the site falls back to the simulation automatically. |
+| Trash level (shielded ZEC) | 🟡 Still an estimate, labelled "(est.)" in live mode: the free data source doesn't report the shielded pool. Set `ZCASH_SHIELDED_ZEC` and `ZCASH_SUPPLY_ZEC` in Vercel (Project → Settings → Environment Variables) to show real numbers. |
 | Find the Panda counter "0" | ✅ Real. The game literally can't be won (see `site/core/panda-game.js`). "Your tries" is counted on each visitor's device. |
 | Panda Card minting | 🟡 Designed (`solana/PANDA-CARDS.md`, metadata builder in `site/core/card.js`). The mint button says "at launch". Needs a Solana dev to wire up. |
 | $TRASH token | 🔴 Not created. The site says "no contract address yet" on purpose. |
 
 ## How to launch (non-technical version)
 
-1. **Put the site online**: deploy this folder to Vercel (free). It's a plain website with one
-   small serverless function (`api/zcash.js`), so there's no build step. `vercel.json` is already set up.
+1. **Put the site online**: ✅ done. The GitHub repo is linked to the Vercel project `trash-pandas`,
+   so every push to `main` redeploys the site by itself. There's no build step.
 2. **Check the live alley**: open your site; the badge top-right should flip to "Live Zcash data".
    If it stays on "Simulated data", the data proxy needs a look (ask a dev to open `/api/zcash`).
    Optional: add a `BLOCKCHAIR_KEY` environment variable in Vercel for higher rate limits.
@@ -47,9 +47,10 @@ Sound is off by default (button in the top bar). Reduced-motion settings are res
 
 ### Launch checklist
 
-- [ ] Deploy to Vercel and open the site on a phone and a laptop
+- [x] Deploy to Vercel
+- [ ] Open the site on a phone and a laptop
 - [ ] Alley badge says "Live Zcash data" on the real domain (or you're happy launching on simulation)
-- [ ] Set `ZCASH_SHIELDED_ZEC` (or a real source) so the trash level is accurate
+- [ ] Set `ZCASH_SHIELDED_ZEC` and `ZCASH_SUPPLY_ZEC` (or wire a real source) so the trash level is accurate
 - [ ] Replace `trashpandas.example` in `site/core/card.js` with your domain
 - [ ] Have someone who isn't you play Find the Panda and make a raccoon
 - [ ] Post `clip-vertical.mp4` (TikTok/Reels) and `clip-square.mp4` (X) with the link
